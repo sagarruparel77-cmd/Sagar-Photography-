@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sagar Ruparel Photography | Raipur</title>
+  <meta name="description" content="Wedding, Pre Wedding, Maternity, Baby & Birthday Photographer in Raipur" />
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0f0f0f;color:#fff}
+    h1,h2{margin:10px 0}
+    p{margin:6px 0;opacity:.9}
+    a{text-decoration:none}
+    .btn{display:inline-block;background:#fff;color:#000;padding:12px 20px;border-radius:25px;font-weight:bold;margin-top:15px}
+    header{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1520857014576-2c4f4c972b57') center/cover}
+    section{padding:40px 15px;max-width:1100px;margin:auto}
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;text-align:center}
+    .card{background:#1c1c1c;padding:15px;border-radius:12px}
+    .filter{text-align:center;margin-bottom:15px}
+    .filter button{margin:4px;padding:8px 14px;border:none;border-radius:20px;font-weight:bold}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+    .gallery img{width:100%;border-radius:10px}
+    .contact{text-align:center}
+    input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none}
+    footer{text-align:center;padding:15px;font-size:14px;opacity:.7}
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Sagar Ruparel Photography</h1>
+    <p>Wedding • Pre-Wedding • Maternity • Baby • Birthday</p>
+    <p>📍 Raipur, Chhattisgarh</p>
+    <a class="btn" href="https://wa.me/919039638811">Book on WhatsApp</a>
+  </div>
+</header>
+
+<section>
+  <h2>Services</h2>
+  <div class="services">
+    <div class="card">Wedding</div>
+    <div class="card">Pre-Wedding</div>
+    <div class="card">Maternity</div>
+    <div class="card">Baby Shoot</div>
+    <div class="card">Birthday & Parties</div>
+  </div>
+</section>
+
+<section>
+  <h2>Portfolio</h2>
+  <div class="filter">
+    <button onclick="filter('all')">All</button>
+    <button onclick="filter('wedding')">Wedding</button>
+    <button onclick="filter('prewedding')">Pre-Wedding</button>
+    <button onclick="filter('birthday')">Birthday</button>
+    <button onclick="filter('maternity')">Maternity</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <img src="images/wedding1.jpg" class="wedding" />
+    <img src="images/wedding2.jpg" class="wedding" />
+    <img src="images/wedding3.jpg" class="wedding" />
+
+    <img src="images/prewedding1.jpg" class="prewedding" />
+    <img src="images/prewedding2.jpg" class="prewedding" />
+
+    <img src="images/birthday1.jpg" class="birthday" />
+    <img src="images/birthday2.jpg" class="birthday" />
+
+    <img src="images/maternity1.jpg" class="maternity" />
+    <img src="images/maternity2.jpg" class="maternity" />
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Get a Quote</h2>
+  <form onsubmit="sendWA();return false" style="max-width:400px;margin:auto">
+    <input id="n" placeholder="Your Name" required />
+    <input id="p" placeholder="Phone Number" required />
+    <input id="e" placeholder="Event Type" required />
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  © 2025 Sagar Ruparel Photography
+</footer>
+
+<script>
+function filter(c){document.querySelectorAll('#gallery img').forEach(i=>{i.style.display=(c==='all'||i.classList.contains(c))?'block':'none'})}
+function sendWA(){
+  let m=`Hi Sagar, I am ${n.value}. Phone: ${p.value}. I need photography for ${e.value}.`;
+  window.open('https://wa.me/919039638811?text='+encodeURIComponent(m));
+}
+</script>
+
+</body>
+</html>
